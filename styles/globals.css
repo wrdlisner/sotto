@@ -1,0 +1,496 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #f7f7f5;
+  color: #2e2e2e;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* ============================================================
+   App wrapper & container
+   ============================================================ */
+.app {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: #f7f7f5;
+  transition: background 0.6s ease;
+}
+
+.app.mode-caution {
+  background: #f4ede6;
+}
+
+.app.mode-urgent {
+  background: #1a3345;
+  color: #dde8ef;
+}
+
+.container {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 52px 24px 72px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ============================================================
+   Screen animation
+   ============================================================ */
+.screen {
+  animation: screenIn 0.7s ease-in-out;
+  flex: 1;
+}
+
+@keyframes screenIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   Typography
+   ============================================================ */
+.brand {
+  font-size: 34px;
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  color: #3a3a3a;
+}
+
+.app.mode-urgent .brand {
+  color: #a8c8d8;
+}
+
+.tagline {
+  font-size: 15px;
+  line-height: 2;
+  color: #6a6a6a;
+  margin-top: 14px;
+  white-space: pre-line;
+}
+
+.app.mode-urgent .tagline {
+  color: #9ab8c8;
+}
+
+.prompt {
+  font-size: 19px;
+  font-weight: 500;
+  color: #2e2e2e;
+  line-height: 1.6;
+}
+
+.message {
+  font-size: 15px;
+  line-height: 2;
+  color: #3e3e3e;
+}
+
+.app.mode-caution .message {
+  color: #4a3830;
+}
+
+.app.mode-urgent .message {
+  color: #ccdde8;
+}
+
+.sub-text {
+  font-size: 14px;
+  line-height: 1.9;
+  color: #5a5a5a;
+  opacity: 0.9;
+}
+
+.app.mode-urgent .sub-text {
+  color: #9ab8c8;
+}
+
+/* ============================================================
+   Spacing utilities
+   ============================================================ */
+.mt-8  { margin-top: 8px; }
+.mt-12 { margin-top: 12px; }
+.mt-16 { margin-top: 16px; }
+.mt-20 { margin-top: 20px; }
+.mt-24 { margin-top: 24px; }
+.mt-32 { margin-top: 32px; }
+.mt-40 { margin-top: 40px; }
+.mt-48 { margin-top: 48px; }
+.mt-56 { margin-top: 56px; }
+
+/* ============================================================
+   Buttons
+   ============================================================ */
+.choice-btn {
+  display: block;
+  width: 100%;
+  padding: 17px 20px;
+  background: #ffffff;
+  border: 1.5px solid #e0ddd8;
+  border-radius: 14px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 400;
+  color: #2e2e2e;
+  cursor: pointer;
+  text-align: left;
+  line-height: 1.6;
+  margin-bottom: 12px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+  animation: fadeUp 0.6s ease-in-out both;
+}
+
+.choice-btn:hover {
+  border-color: #6b9eb0;
+  background: #f0f7fa;
+  box-shadow: 0 2px 8px rgba(107,158,176,0.15);
+}
+
+.choice-btn:active {
+  background: #6b9eb0;
+  border-color: #6b9eb0;
+  color: #ffffff;
+  transform: scale(0.985);
+  box-shadow: none;
+}
+
+/* Caution mode buttons */
+.app.mode-caution .choice-btn {
+  background: #faf5f0;
+  border-color: #d9cdc4;
+  color: #3a2e28;
+}
+
+.app.mode-caution .choice-btn:hover {
+  border-color: #9b7e6e;
+  background: #f2e8e0;
+}
+
+.app.mode-caution .choice-btn:active {
+  background: #9b7e6e;
+  border-color: #9b7e6e;
+  color: #ffffff;
+}
+
+/* Urgent mode buttons */
+.app.mode-urgent .choice-btn {
+  background: rgba(255,255,255,0.08);
+  border-color: rgba(255,255,255,0.18);
+  color: #dde8ef;
+}
+
+.app.mode-urgent .choice-btn:hover {
+  background: rgba(255,255,255,0.14);
+  border-color: rgba(255,255,255,0.3);
+}
+
+.app.mode-urgent .choice-btn:active {
+  background: rgba(255,255,255,0.22);
+  color: #ffffff;
+}
+
+/* Primary CTA button */
+.primary-btn {
+  display: block;
+  width: 100%;
+  padding: 17px 20px;
+  background: #6b9eb0;
+  border: none;
+  border-radius: 14px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  color: #ffffff;
+  cursor: pointer;
+  letter-spacing: 0.02em;
+  transition: background 0.15s ease, transform 0.1s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.primary-btn:hover {
+  background: #5a8d9f;
+}
+
+.primary-btn:active {
+  background: #4a7c8e;
+  transform: scale(0.985);
+}
+
+.primary-btn:disabled {
+  background: #b8cdd4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Ghost / subtle button */
+.ghost-btn {
+  display: block;
+  width: 100%;
+  padding: 14px 20px;
+  background: transparent;
+  border: 1.5px solid rgba(107,158,176,0.35);
+  border-radius: 14px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  color: #6b9eb0;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ghost-btn:hover {
+  background: rgba(107,158,176,0.07);
+}
+
+.app.mode-urgent .ghost-btn {
+  border-color: rgba(255,255,255,0.25);
+  color: #a8c8d8;
+}
+
+.app.mode-urgent .ghost-btn:hover {
+  background: rgba(255,255,255,0.08);
+}
+
+/* ============================================================
+   Text input
+   ============================================================ */
+.text-input {
+  display: block;
+  width: 100%;
+  padding: 15px 16px;
+  background: #ffffff;
+  border: 1.5px solid #e0ddd8;
+  border-radius: 14px;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #2e2e2e;
+  resize: none;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.text-input::placeholder {
+  color: #b0aba4;
+}
+
+.text-input:focus {
+  border-color: #6b9eb0;
+  box-shadow: 0 0 0 3px rgba(107,158,176,0.12);
+}
+
+/* ============================================================
+   Translation / response bubble
+   ============================================================ */
+.translation-bubble {
+  background: #eef6f9;
+  border-left: 3px solid #6b9eb0;
+  border-radius: 0 14px 14px 0;
+  padding: 16px 20px;
+  font-size: 15px;
+  line-height: 2;
+  color: #304850;
+  white-space: pre-line;
+  animation: fadeUp 0.7s ease-in-out;
+}
+
+.app.mode-caution .translation-bubble {
+  background: #f0e8df;
+  border-left-color: #9b7e6e;
+  color: #3a2e28;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   Thinking animation  (…)
+   ============================================================ */
+.thinking {
+  display: flex;
+  gap: 7px;
+  padding: 20px 0;
+  justify-content: center;
+  align-items: center;
+}
+
+.thinking span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #6b9eb0;
+  animation: dotPulse 2s ease-in-out infinite;
+}
+
+.app.mode-caution .thinking span {
+  background: #9b7e6e;
+}
+
+.app.mode-urgent .thinking span {
+  background: #7ab0c8;
+}
+
+.thinking span:nth-child(2) { animation-delay: 0.3s; }
+.thinking span:nth-child(3) { animation-delay: 0.6s; }
+
+@keyframes dotPulse {
+  0%, 60%, 100% { opacity: 0.25; transform: scale(0.75); }
+  30%           { opacity: 1;    transform: scale(1);    }
+}
+
+/* ============================================================
+   S00 – Start screen
+   ============================================================ */
+.s00 {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1;
+  padding-top: 24px;
+}
+
+/* ============================================================
+   S06 – Urgent safety: hotline card
+   ============================================================ */
+.hotline-card {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.22);
+  border-radius: 18px;
+  padding: 24px;
+  text-align: center;
+}
+
+.hotline-card-main {
+  background: rgba(255,255,255,0.13);
+  border: 1.5px solid rgba(168,208,228,0.4);
+}
+
+.hotline-name {
+  font-size: 13px;
+  color: #9ab8c8;
+  letter-spacing: 0.05em;
+  margin-bottom: 10px;
+}
+
+.hotline-number {
+  display: block;
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: #7ac8e8;
+  text-decoration: none;
+  line-height: 1.2;
+}
+
+.hotline-number:hover {
+  color: #a8d8f0;
+  text-decoration: underline;
+}
+
+.hotline-number.small {
+  font-size: 22px;
+}
+
+.hotline-hours {
+  font-size: 12px;
+  color: #6a9ab0;
+  margin-top: 8px;
+  letter-spacing: 0.02em;
+}
+
+/* S07 support lines */
+.support-line {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 14px;
+  padding: 18px 20px;
+  margin-bottom: 10px;
+}
+
+.support-line-name {
+  font-size: 13px;
+  color: #8ab0c0;
+  margin-bottom: 6px;
+}
+
+.emergency-card {
+  background: rgba(255,220,150,0.08);
+  border: 1px solid rgba(255,200,100,0.2);
+  border-radius: 14px;
+  padding: 18px 20px;
+  text-align: center;
+}
+
+/* ============================================================
+   Step indicator (subtle)
+   ============================================================ */
+.step-dots {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  margin-bottom: 32px;
+}
+
+.step-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #d0cdc8;
+  transition: background 0.3s ease;
+}
+
+.step-dot.active {
+  background: #6b9eb0;
+}
+
+.app.mode-urgent .step-dot {
+  background: rgba(255,255,255,0.2);
+}
+
+.app.mode-urgent .step-dot.active {
+  background: #7ab0c8;
+}
+
+/* ============================================================
+   Divider
+   ============================================================ */
+.divider {
+  height: 1px;
+  background: rgba(0,0,0,0.07);
+  margin: 20px 0;
+}
+
+.app.mode-urgent .divider {
+  background: rgba(255,255,255,0.1);
+}
+
+/* ============================================================
+   Utility
+   ============================================================ */
+.text-center { text-align: center; }
+.text-muted  { opacity: 0.6; }
+.pre-line    { white-space: pre-line; }
+.bold        { font-weight: 500; }
